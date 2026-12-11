@@ -4,7 +4,11 @@ const MeTubeTheme = (() => {
     ["翡翠", "#27d980"], ["湖蓝", "#18bce5"], ["海蓝", "#477aff"],
     ["紫罗兰", "#a57aff"], ["莓粉", "#fc639c"], ["橘橙", "#ff9238"]
   ];
-  const defaults = { metubeEnabled: true, metubeColor: presets[0][1] };
+  const defaults = {
+    metubeEnabled: true,
+    metubeColor: presets[0][1],
+    metubeButtonInteractions: false
+  };
 
   function normalize(value) {
     return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)
@@ -51,10 +55,7 @@ const MeTubeTheme = (() => {
       accent, ink, start, end,
       badge: "linear-gradient(135deg, " + start + ", " + end + ")",
       "label-light": readable(accent, "#ffffff", "#000000"),
-      "label-dark": readable(accent, "#171a19", "#ffffff"),
-      // Preserve the actual wordmark color, even for near-white and near-black choices.
-      "edge-light": brightness > 0.37 ? "1.25px rgba(0,0,0,.62)" : "0 transparent",
-      "edge-dark": brightness < 0.10 ? "1.25px rgba(255,255,255,.72)" : "0 transparent"
+      "label-dark": readable(accent, "#171a19", "#ffffff")
     };
   }
 

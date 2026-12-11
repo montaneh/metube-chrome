@@ -36,6 +36,9 @@
     if (!document.documentElement || !document.head) return;
     enabled = settings.metubeEnabled !== false;
     document.documentElement.toggleAttribute("data-metube-theme", enabled);
+    document.documentElement.toggleAttribute(
+      "data-metube-buttons", enabled && settings.metubeButtonInteractions === true
+    );
     headObserver.disconnect();
     if (enabled) {
       iconUrl = MeTubeTheme.iconUrl(MeTubeTheme.apply(settings.metubeColor));
@@ -144,7 +147,7 @@
   }
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName !== "local" || !(changes.metubeColor || changes.metubeEnabled)) return;
+    if (areaName !== "local" || !Object.keys(settings).some(key => changes[key])) return;
     for (const key of Object.keys(settings)) {
       if (changes[key]) settings[key] = changes[key].newValue ?? MeTubeTheme.defaults[key];
     }

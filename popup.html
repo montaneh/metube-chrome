@@ -10,7 +10,7 @@
 <body class="metube-panel">
   <main>
     <header>
-      <div class="brand"><span class="badge" aria-hidden="true"></span>MeTube</div>
+      <div class="brand"><span class="badge" aria-hidden="true"></span><span class="metube-text">MeTube</span></div>
       <label class="control">
         <span id="status">已启用</span>
         <input type="checkbox" role="switch" id="enabled" aria-label="启用 MeTube 主题" checked>
@@ -26,7 +26,14 @@
       </div>
     </section>
     <div id="preview" aria-hidden="true"><i></i></div>
-    <p id="feedback" role="status">字标、图标和进度条同步换色，黑色按钮保留原色。</p>
+    <p id="feedback" role="status">字标、图标和进度条同步换色。</p>
+    <section>
+      <label class="control interaction">
+        <strong>按钮交互跟随主题色</strong>
+        <input type="checkbox" role="switch" id="interactions" aria-describedby="interaction-hint">
+      </label>
+      <p id="interaction-hint">仅在悬停、按下或键盘聚焦时高亮。</p>
+    </section>
   </main>
   <script src="palette.js"></script>
   <script src="popup.js"></script>

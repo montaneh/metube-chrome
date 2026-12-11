@@ -20,9 +20,9 @@ header, .title, .custom, #swatches, .control, .brand {
   justify-content: space-between;
 }
 .brand {
-  gap: 7px;
-  font: 750 24px/1.2 var(--metube-font);
-  letter-spacing: -0.6px;
+  gap: 8px;
+  font-size: 26px;
+  color: var(--metube-accent);
 }
 .badge {
   display: grid;
@@ -41,9 +41,11 @@ header, .title, .custom, #swatches, .control, .brand {
 }
 .control, #selection, p { color: var(--muted); font-size: 12px; }
 .control { gap: 7px; cursor: pointer; }
-#enabled {
+.interaction { color: var(--ink); font-size: 13px; margin-bottom: 6px; }
+.interaction:has(:disabled) { opacity: .6; cursor: default; }
+.control input {
   appearance: none;
-  cursor: pointer;
+  cursor: inherit;
   width: 36px;
   height: 21px;
   margin: 0;
@@ -51,7 +53,7 @@ header, .title, .custom, #swatches, .control, .brand {
   border-radius: 20px;
   background: #838b87;
 }
-#enabled::before {
+.control input::before {
   content: "";
   display: block;
   width: 15px;
@@ -59,8 +61,8 @@ header, .title, .custom, #swatches, .control, .brand {
   border-radius: 50%;
   background: #fff;
 }
-#enabled:checked { background: var(--metube-accent); }
-#enabled:checked::before { transform: translateX(15px); background: var(--metube-ink); }
+.control input:checked { background: var(--metube-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.control input:checked::before { transform: translateX(15px); background: var(--metube-ink); }
 section { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
 #swatches { margin: 14px 3px 19px; }
 #swatches button {
@@ -108,6 +110,5 @@ p { margin: 0; }
     --muted: #a7b0aa;
     --line: #363b38;
     --metube-label: var(--metube-label-dark, #27d980);
-    --metube-edge: var(--metube-edge-dark, 0 transparent);
   }
 }

@@ -1,4 +1,5 @@
 const toggle = document.querySelector("#enabled");
+const interactions = document.querySelector("#interactions");
 const picker = document.querySelector("#picker");
 const hex = document.querySelector("#hex");
 const swatches = document.querySelector("#swatches");
@@ -21,6 +22,7 @@ function renderColor(value) {
 
 function renderToggle(enabled) {
   toggle.checked = enabled;
+  interactions.disabled = !enabled;
   document.querySelector("#status").textContent = enabled ? "已启用" : "已关闭";
 }
 
@@ -33,6 +35,7 @@ async function save(change) {
     feedback.textContent = "保存失败，请重新打开面板。";
     renderColor(savedColor);
     if ("metubeEnabled" in change) renderToggle(!change.metubeEnabled);
+    if ("metubeButtonInteractions" in change) interactions.checked = !change.metubeButtonInteractions;
   }
 }
 
@@ -55,6 +58,9 @@ for (const [name, color] of MeTubeTheme.presets) {
 toggle.addEventListener("change", () => {
   renderToggle(toggle.checked);
   save({ metubeEnabled: toggle.checked });
+});
+interactions.addEventListener("change", () => {
+  save({ metubeButtonInteractions: interactions.checked });
 });
 picker.addEventListener("input", () => selectColor(picker.value));
 picker.addEventListener("change", () => {
@@ -82,6 +88,7 @@ hex.addEventListener("blur", () => {
 async function init() {
   const prefs = storage ? await storage.get(MeTubeTheme.defaults) : MeTubeTheme.defaults;
   savedColor = MeTubeTheme.normalize(prefs.metubeColor);
+  interactions.checked = prefs.metubeButtonInteractions === true;
   renderToggle(prefs.metubeEnabled !== false);
   renderColor(savedColor);
 }

@@ -3,19 +3,21 @@
   --metube-badge: linear-gradient(135deg, #64efac, #1b925c);
   --metube-ink: #000;
   --metube-label: var(--metube-label-light, #08763c);
-  --metube-edge: var(--metube-edge-light, 0 transparent);
-  --metube-font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --metube-font: "Avenir Next", Verdana, "DejaVu Sans", system-ui, sans-serif;
 }
 
 [dark] {
   --metube-label: var(--metube-label-dark, #27d980);
-  --metube-edge: var(--metube-edge-dark, 0 transparent);
 }
 
 .metube-wordmark .metube-text,
-.metube-panel .brand {
+.metube-panel .brand .metube-text {
+  font-family: var(--metube-font);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
   color: var(--metube-accent) !important;
   -webkit-text-fill-color: currentColor !important;
-  -webkit-text-stroke: var(--metube-edge);
-  paint-order: stroke fill;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
 }

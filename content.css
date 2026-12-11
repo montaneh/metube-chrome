@@ -11,13 +11,10 @@ ytd-topbar-logo-renderer a[data-metube-active="true"] ~ #country-code {
 .metube-wordmark {
   display: none;
   align-items: center;
-  gap: 6px;
-  height: 24px;
+  gap: 7px;
+  height: 26px;
   color: var(--metube-accent) !important;
-  font-family: var(--metube-font);
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: -0.55px;
+  font-size: 23px;
   direction: ltr;
   line-height: 1;
   white-space: nowrap;
@@ -50,8 +47,31 @@ a[data-metube-active="true"] > .metube-wordmark {
   border-left: 8px solid var(--metube-ink);
 }
 
-/* Keep YouTube's native button backgrounds, labels and interaction states.
-   Only brand-red tokens and explicit red artwork should follow the theme. */
+/* Tint only active interaction states. Inset shadows keep the native text,
+   icons, background and dimensions intact, including on player controls. */
+html[data-metube-theme][data-metube-buttons] :is(
+  button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"], [type="image"]),
+  a.yt-spec-button-shape-next, a.ytButtonShape, .ytChipShapeChip,
+  tp-yt-paper-button, tp-yt-paper-icon-button, yt-icon-button, .ytp-button,
+  yt-chip-cloud-chip-renderer, ytm-chip-cloud-chip-renderer
+):not(:disabled, [disabled], [aria-disabled="true"], [aria-disabled="true"] *, [inert] *,
+  :has(button, [role="button"], .ytChipShapeChip, a.yt-spec-button-shape-next)) {
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--metube-accent),
+                  inset 0 0 0 100vmax color-mix(in srgb, var(--metube-accent) 16%, transparent) !important;
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--metube-accent) !important;
+    outline-offset: 2px !important;
+    box-shadow: inset 0 0 0 2px var(--metube-label) !important;
+  }
+  &:active {
+    box-shadow: inset 0 0 0 2px var(--metube-accent),
+                inset 0 0 0 100vmax color-mix(in srgb, var(--metube-accent) 32%, transparent) !important;
+  }
+}
 
 /* YouTube uses both CSS tokens and hard-coded reds in its own controls. */
 html[data-metube-theme],
