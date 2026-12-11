@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
   <linearGradient id="g" x2="1" y2="1">
-    <stop stop-color="#64efac"/>
-    <stop offset="1" stop-color="#1b925c"/>
+    <stop stop-color="#27d980"/>
+    <stop offset="1" stop-color="#82e9b5"/>
   </linearGradient>
   <rect y="6" width="32" height="20" rx="5.6" fill="url(#g)"/>
   <path d="M13 10.5v11l9-5.5z" fill="#000"/>

@@ -48,9 +48,8 @@ const MeTubeTheme = (() => {
     const accent = normalize(value);
     const brightness = luminance(accent);
     const ink = brightness > 0.179 ? "#000000" : "#ffffff";
-    const emerald = accent === defaults.metubeColor;
-    const start = emerald ? "#64efac" : mix(accent, "#ffffff", 0.24);
-    const end = emerald ? "#1b925c" : mix(accent, "#000000", 0.22);
+    const start = accent;
+    const end = mix(accent, "#ffffff", 0.42);
     return {
       accent, ink, start, end,
       badge: "linear-gradient(135deg, " + start + ", " + end + ")",

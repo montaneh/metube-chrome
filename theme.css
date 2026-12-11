@@ -1,6 +1,6 @@
 :root {
   --metube-accent: #27d980;
-  --metube-badge: linear-gradient(135deg, #64efac, #1b925c);
+  --metube-badge: linear-gradient(135deg, #27d980, #82e9b5);
   --metube-ink: #000;
   --metube-tube: #000;
   --metube-label: var(--metube-label-light, #08763c);
