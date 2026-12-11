@@ -4,12 +4,18 @@
   --metube-ink: #000;
   --metube-tube: #000;
   --metube-label: var(--metube-label-light, #08763c);
+  --metube-card-bg: var(--metube-card-bg-light);
+  --metube-card-title: var(--metube-card-title-light);
+  --metube-card-meta: var(--metube-card-meta-light);
   --metube-font: "Avenir Next", Verdana, "DejaVu Sans", system-ui, sans-serif;
 }
 
 [dark], html[dark-theme], html[theme="dark"], ytmusic-app {
   --metube-tube: #fff;
   --metube-label: var(--metube-label-dark, #27d980);
+  --metube-card-bg: var(--metube-card-bg-dark);
+  --metube-card-title: var(--metube-card-title-dark);
+  --metube-card-meta: var(--metube-card-meta-dark);
 }
 
 .metube-wordmark .metube-text,

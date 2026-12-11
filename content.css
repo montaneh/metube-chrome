@@ -47,6 +47,36 @@ a[data-metube-active="true"] > .metube-wordmark {
   border-left: 8px solid var(--metube-ink);
 }
 
+/* Change the video card's own feedback layer, not the player or menu buttons.
+   YouTube controls its opacity, geometry and hover animation. */
+@media (hover: hover) and (forced-colors: none) {
+  html[data-metube-theme] .ytLockupViewModelHost:has(
+    > a.ytLockupViewModelContentImage:is([href^="/watch?"], [href^="/live/"], [href^="https://www.youtube.com/watch?"])
+  ):not(.ytLockupViewModelMetadataOnThumbnail) {
+    & > .ytSpecTouchFeedbackShapeHost {
+      & > .ytSpecTouchFeedbackShapeHoverEffect,
+      & > .ytSpecTouchFeedbackShapeFill {
+        background: var(--metube-card-bg) !important;
+      }
+      & > .ytSpecTouchFeedbackShapeStroke {
+        border-color: var(--metube-card-bg) !important;
+      }
+    }
+
+    &:is(:hover, :has(> .ytSpecTouchFeedbackShapeHovered)) .ytLockupMetadataViewModelTextContainer {
+      & :is(.ytLockupMetadataViewModelTitle, .ytLockupMetadataViewModelTitle .ytAttributedStringHost) {
+        color: var(--metube-card-title) !important;
+      }
+      & :is(.ytLockupMetadataViewModelMetadata, .ytContentMetadataViewModelMetadataRow,
+            .ytContentMetadataViewModelMetadataText, .ytAttributedStringLink,
+            .ytContentMetadataViewModelDelimiter, .ytContentMetadataViewModelLeadingIcon,
+            .ytContentMetadataViewModelMetadataText .ytIconWrapperHost) {
+        color: var(--metube-card-meta) !important;
+      }
+    }
+  }
+}
+
 /* Tint only active interaction states. Inset shadows keep the native text,
    icons, background and dimensions intact, including on player controls. */
 html[data-metube-theme][data-metube-buttons] :is(

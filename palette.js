@@ -50,9 +50,17 @@ const MeTubeTheme = (() => {
     const ink = brightness > 0.179 ? "#000000" : "#ffffff";
     const start = accent;
     const end = mix(accent, "#ffffff", 0.42);
+    const lightCard = mix("#ffffff", accent, 0.13);
+    const darkCard = mix("#0f0f0f", accent, 0.18);
     return {
       accent, ink, start, end,
       badge: "linear-gradient(135deg, " + start + ", " + end + ")",
+      "card-bg-light": lightCard,
+      "card-bg-dark": darkCard,
+      "card-title-light": mix(accent, "#000000", 0.76),
+      "card-title-dark": mix(accent, "#ffffff", 0.78),
+      "card-meta-light": readable(mix(accent, "#000000", 0.28), lightCard, "#000000"),
+      "card-meta-dark": readable(mix(accent, "#ffffff", 0.35), darkCard, "#ffffff"),
       "label-light": readable(accent, "#ffffff", "#000000"),
       "label-dark": readable(accent, "#171a19", "#ffffff")
     };
