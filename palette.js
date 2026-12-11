@@ -1,4 +1,4 @@
-// Shared by the settings panel and the isolated YouTube content script.
+// Shared by the settings panel, toolbar worker and YouTube content script.
 const MeTubeTheme = (() => {
   const presets = [
     ["翡翠", "#27d980"], ["湖蓝", "#18bce5"], ["海蓝", "#477aff"],
@@ -42,22 +42,19 @@ const MeTubeTheme = (() => {
 
   function palette(value) {
     const accent = normalize(value);
-    const ink = luminance(accent) > 0.179 ? "#000000" : "#ffffff";
+    const brightness = luminance(accent);
+    const ink = brightness > 0.179 ? "#000000" : "#ffffff";
     const emerald = accent === defaults.metubeColor;
     const start = emerald ? "#64efac" : mix(accent, "#ffffff", 0.24);
     const end = emerald ? "#1b925c" : mix(accent, "#000000", 0.22);
-    const lightHover = mix(accent, "#ffffff", 0.78);
-    const darkHover = mix("#111111", accent, 0.22);
     return {
       accent, ink, start, end,
       badge: "linear-gradient(135deg, " + start + ", " + end + ")",
-      "accent-hover": mix(accent, ink === "#000000" ? "#ffffff" : "#000000", 0.12),
-      "word-light": readable(accent, lightHover, "#000000"),
-      "word-dark": readable(accent, darkHover, "#ffffff"),
-      "tone-light": mix(accent, "#ffffff", 0.89),
-      "tone-dark": mix("#111111", accent, 0.14),
-      "hover-light": lightHover,
-      "hover-dark": darkHover
+      "label-light": readable(accent, "#ffffff", "#000000"),
+      "label-dark": readable(accent, "#171a19", "#ffffff"),
+      // Preserve the actual wordmark color, even for near-white and near-black choices.
+      "edge-light": brightness > 0.37 ? "1.25px rgba(0,0,0,.62)" : "0 transparent",
+      "edge-dark": brightness < 0.10 ? "1.25px rgba(255,255,255,.72)" : "0 transparent"
     };
   }
 
@@ -78,5 +75,5 @@ const MeTubeTheme = (() => {
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
-  return { presets, defaults, normalize, apply, iconUrl };
+  return { presets, defaults, normalize, palette, apply, iconUrl };
 })();

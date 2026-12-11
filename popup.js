@@ -56,8 +56,10 @@ toggle.addEventListener("change", () => {
   renderToggle(toggle.checked);
   save({ metubeEnabled: toggle.checked });
 });
-picker.addEventListener("input", () => renderColor(picker.value));
-picker.addEventListener("change", () => selectColor(picker.value));
+picker.addEventListener("input", () => selectColor(picker.value));
+picker.addEventListener("change", () => {
+  if (picker.value !== savedColor) selectColor(picker.value);
+});
 function commitHex() {
   const value = hex.value.trim().replace(/^#/, "");
   if (/^[0-9a-f]{6}$/i.test(value)) selectColor("#" + value);

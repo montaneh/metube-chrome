@@ -13,7 +13,7 @@ ytd-topbar-logo-renderer a[data-metube-active="true"] ~ #country-code {
   align-items: center;
   gap: 6px;
   height: 24px;
-  color: var(--metube-wordmark);
+  color: var(--metube-accent) !important;
   font-family: var(--metube-font);
   font-size: 21px;
   font-weight: 750;
@@ -50,49 +50,8 @@ a[data-metube-active="true"] > .metube-wordmark {
   border-left: 8px solid var(--metube-ink);
 }
 
-/* Scope the accent to YouTube's visible actions and leave their native states intact. */
-html[data-metube-theme] :is(
-  ytd-masthead .ytSearchboxComponentSearchButton,
-  ytd-masthead #search-icon-legacy,
-  ytd-masthead #voice-search-button button,
-  ytd-masthead #buttons > ytd-button-renderer :is(button, a),
-  ytd-subscribe-button-renderer :is(#subscribe-button-shape button, tp-yt-paper-button, #notification-preference-button button),
-  ytd-watch-metadata #actions :is(#top-level-buttons-computed, #flexible-item-buttons) :is(button, a[role="button"]),
-  ytd-feed-filter-chip-bar-renderer :is(.ytChipShapeChip, yt-chip-cloud-chip-renderer:not(:has(chip-shape)))
-):not(:disabled, [disabled], [aria-disabled="true"]) {
-  background-color: var(--metube-button-bg, var(--metube-tonal)) !important;
-  color: var(--metube-button-ink, var(--metube-wordmark)) !important;
-
-  &:hover {
-    background-color: var(--metube-button-hover, var(--metube-tonal-hover)) !important;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--metube-wordmark);
-    outline-offset: 2px;
-  }
-}
-
-html[data-metube-theme] :is(
-  ytd-subscribe-button-renderer:not([subscribed]) :is(#subscribe-button-shape button, tp-yt-paper-button),
-  ytd-feed-filter-chip-bar-renderer .ytChipShapeChip.ytChipShapeActive,
-  ytd-feed-filter-chip-bar-renderer yt-chip-cloud-chip-renderer[selected]:not(:has(chip-shape)),
-  ytd-watch-metadata #actions :is(like-button-view-model, dislike-button-view-model) button[aria-pressed="true"]
-) {
-  --metube-button-bg: var(--metube-accent);
-  --metube-button-hover: var(--metube-accent-hover);
-  --metube-button-ink: var(--metube-ink);
-}
-
-html[data-metube-theme] ytd-masthead :is(#buttons, #guide) a[href*="accounts.google.com/ServiceLogin"]:not([aria-disabled="true"]) {
-  color: var(--metube-wordmark) !important;
-  border-color: currentColor !important;
-}
-
-html[data-metube-theme] ytd-masthead :is(.ytSearchboxComponentSearchButton, #search-icon-legacy) svg {
-  color: inherit;
-  fill: currentColor;
-}
+/* Keep YouTube's native button backgrounds, labels and interaction states.
+   Only brand-red tokens and explicit red artwork should follow the theme. */
 
 /* YouTube uses both CSS tokens and hard-coded reds in its own controls. */
 html[data-metube-theme],
@@ -168,8 +127,7 @@ html[data-metube-theme] svg :is(
   [fill="#f03" i], [fill="#ff0033" i], [fill="#f00" i], [fill="#ff0000" i],
   [fill="#c00" i], [fill="#cc0000" i], [fill="#e1002d" i], [fill="#c30027" i],
   [fill="#ff2791" i], [fill="#ff4e45" i], [fill="red" i]
-),
-html[data-metube-theme] .ytp-large-play-button .ytp-large-play-button-bg {
+) {
   fill: var(--metube-accent) !important;
 }
 

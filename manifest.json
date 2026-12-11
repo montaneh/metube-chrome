@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "MeTube Logo",
-  "version": "1.2.0",
-  "description": "自定义 YouTube 标志、标签页图标、按钮和视频进度条的配色。",
+  "version": "1.2.1",
+  "description": "自定义 MeTube 标志、标签页图标、进度条和 YouTube 品牌红色，保留原有黑色按钮。",
   "permissions": ["storage"],
+  "background": { "service_worker": "toolbar.js" },
   "action": {
     "default_title": "MeTube Logo",
     "default_popup": "popup.html",
