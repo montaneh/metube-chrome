@@ -15,8 +15,8 @@
 .metube-wordmark .metube-text,
 .metube-panel .brand .metube-text {
   font-family: var(--metube-font);
-  font-weight: 800;
-  letter-spacing: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1;
   color: var(--metube-accent) !important;
   -webkit-text-fill-color: currentColor !important;
