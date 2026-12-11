@@ -1,0 +1,27 @@
+/* The native Studio logo is one image. Keep the link and its hit area. */
+ytcp-home-button:has(> a[data-metube-active="true"]) {
+  padding-block-start: 0 !important;
+  align-items: center !important;
+}
+
+a#home-button[data-metube-active="true"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: max-content;
+  min-height: 36px;
+  text-decoration: none !important;
+}
+
+a#home-button[data-metube-active="true"] > :not(.metube-wordmark) {
+  display: none !important;
+}
+
+a#home-button .metube-wordmark {
+  --metube-tube: #000;
+  gap: 6px;
+  font-size: 22px;
+}
+
+a#home-button .metube-wordmark[data-metube-dark] {
+  --metube-tube: #fff;
+}

@@ -4,11 +4,21 @@
 
 默认主题为翡翠绿。点击工具栏中的 MeTube 图标，可以切换六种预设、用取色器选色或输入六位十六进制颜色值。字标中的 **Me** 跟随主题色，**Tube** 在浅色模式下为纯黑，在深色模式下为纯白。页头跟随 YouTube 的外观设置，插件面板跟随系统的深浅模式。页头、面板、标签页和工具栏的播放图标均从左上角的主题色渐变到右下角的同系浅色。关闭主题即可恢复网页原有样式。
 
+## 中英文界面
+
+YouTube 主站的导航、头像菜单以及 Studio 的频道标签、搜索提示和部分说明会按当前文案自动切换人称。简体和繁体中文的「你」「您」显示为「我」，「你的」「您的」显示为「我的」。例如「你的频道」变为「我的频道」，「搜尋你的頻道」变为「搜尋我的頻道」。无需在插件里选择语言。
+
 ## 侧栏与头像菜单
 
 在英文侧栏和头像菜单中，You、Your 和 YouTube 分别显示为 Me、My 和 MeTube。例如，Your videos 变为 My videos，View your channel 变为 View my channel，Your data in YouTube 变为 My data in MeTube。展开和折叠侧栏的提示文字也会同步更新。Premium、Music、Kids 和 Labs 的红色图标跟随主题色。
 
 这些变化只影响本机界面，不修改链接地址、账号名称或视频内容。关闭主题后恢复原有文案和图标。
+
+## YouTube Studio
+
+在 `studio.youtube.com`，顶栏播放图标、标签页图标和 **S** 共享 MeTube 的预设或自定义颜色。**tudio** 在浅色顶栏上为纯黑，在深色顶栏上为纯白。点击标志仍会回到频道仪表盘。
+
+英文侧栏、搜索提示和频道自定义页的说明采用第一人称，例如 My channel、Search across my channel 和 represents me and my content。只调整界面显示，不改写输入值、频道名称、简介、视频或评论。关闭主题可恢复原样。Studio 单独加载样式，保留后台的警告颜色和图表配色。
 
 ## 视频卡片悬停
 
@@ -25,7 +35,7 @@
 1. 到 [最新版本](https://github.com/montaneh/metube-chrome/releases/latest) 下载 ZIP，解压到一个固定位置。
 2. 打开 Chrome 的 `chrome://extensions/`，开启“开发者模式”。
 3. 点击“加载已解压的扩展程序”，选择直接包含 `manifest.json` 的文件夹。
-4. 刷新已经打开的 YouTube 标签页。
+4. 刷新已经打开的 YouTube 和 Studio 标签页。
 
 更新时，把新版文件覆盖到同一目录，在扩展管理页点击 MeTube 的“重新加载”，再刷新 YouTube。Chrome 加载本地扩展后不会自动拉取 GitHub 发布的更新。
 
@@ -45,7 +55,7 @@ git pull --ff-only
 
 ## 权限与隐私
 
-扩展使用 `storage` 在本机保存开关和配色。内容脚本只匹配 `www.youtube.com`、`m.youtube.com` 和 `music.youtube.com`。主要样式适配桌面版 YouTube，其他界面的覆盖范围可能有所不同。扩展不收集浏览数据，也不主动发送网络请求。
+扩展使用 `storage` 在本机保存开关和配色。内容脚本只匹配 `www.youtube.com`、`m.youtube.com`、`music.youtube.com` 和 `studio.youtube.com`。主要样式适配桌面版 YouTube，其他界面的覆盖范围可能有所不同。扩展不收集浏览数据，也不主动发送网络请求。
 
 ## 反馈与许可
 

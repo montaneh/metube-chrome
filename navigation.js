@@ -10,18 +10,10 @@ const MeTubeNavigation = (() => {
   const watched = new Set();
   const observer = new MutationObserver(refresh);
 
-  function rename(value) {
-    return value.replace(/\b(YouTube|Your|You)\b(?!\.\w)/gi, word => {
-      if (word.toLowerCase() === "youtube") return "MeTube";
-      const replacement = word.length === 4 ? "My" : "Me";
-      return word[0] === "y" ? replacement.toLowerCase() : replacement;
-    });
-  }
-
   function update(node, attribute = null) {
     const value = attribute ? node.getAttribute(attribute) : node.data;
     if (!value) return;
-    const next = rename(value);
+    const next = MeTubeLabels.rename(value, true);
     if (value === next) return;
     if (!originals.has(node)) originals.set(node, new Map());
     originals.get(node).set(attribute, { value, next });
@@ -37,7 +29,7 @@ const MeTubeNavigation = (() => {
     if (entry.matches("ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer") &&
         /^\/(?:@|channel\/|user\/|c\/)/.test(path) &&
         !(entry.closest("ytd-guide-collapsible-section-entry-renderer") &&
-          /^(Your|My) channel$/i.test((link.querySelector(".title") || link).textContent.trim()))) return;
+          /^(?:(?:Your|My) channel|[你您我]的(?:频道|頻道))$/i.test((link.querySelector(".title") || link).textContent.trim()))) return;
     if (path.startsWith("/playlist?") && !/^\/playlist\?list=(LL|WL)(&|$)/.test(path)) return;
 
     const walker = document.createTreeWalker(entry, NodeFilter.SHOW_TEXT);

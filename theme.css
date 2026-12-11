@@ -38,3 +38,42 @@
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
 }
+
+.metube-wordmark {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  color: var(--metube-accent) !important;
+  font-size: 23px;
+  direction: ltr;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+a[data-metube-active="true"] > .metube-wordmark {
+  display: inline-flex !important;
+}
+
+.metube-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 19px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--metube-badge);
+  box-shadow: 0 1px 9px color-mix(in srgb, var(--metube-accent) 15%, transparent);
+}
+
+.metube-play {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--metube-ink);
+}

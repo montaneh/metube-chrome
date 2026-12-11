@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "MeTube Logo",
-  "version": "1.4.0",
-  "description": "自定义 MeTube 标志、标签页图标、进度条和 YouTube 品牌红色，可选让按钮交互跟随主题色。",
+  "version": "1.5.0",
+  "description": "自定义 YouTube 与 YouTube Studio 的标志、中英文界面和标签页图标，统一进度条与品牌配色。",
   "permissions": ["storage"],
   "background": { "service_worker": "toolbar.js" },
   "action": {
@@ -28,8 +28,14 @@
         "https://m.youtube.com/*",
         "https://music.youtube.com/*"
       ],
-      "js": ["palette.js", "navigation.js", "content.js"],
+      "js": ["palette.js", "labels.js", "navigation.js", "content.js"],
       "css": ["theme.css", "content.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://studio.youtube.com/*"],
+      "js": ["palette.js", "labels.js", "studio.js", "content.js"],
+      "css": ["theme.css", "studio.css"],
       "run_at": "document_start"
     }
   ]

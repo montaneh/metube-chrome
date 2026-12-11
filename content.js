@@ -1,5 +1,6 @@
 (() => {
-  const LOGO_SELECTORS = [
+  const studio = typeof MeTubeStudio !== "undefined" ? MeTubeStudio : null;
+  const LOGO_SELECTORS = studio ? ["ytcp-home-button a#home-button", "ytcp-header a#home-button"] : [
     "ytd-topbar-logo-renderer a#logo",
     "ytm-mobile-topbar-renderer a.mobile-topbar-logo",
     "a#logo"
@@ -71,8 +72,8 @@
     text.className = "metube-text";
     const tube = document.createElement("span");
     tube.className = "metube-tube";
-    tube.textContent = "Tube";
-    text.append("Me", tube);
+    tube.textContent = studio ? "tudio" : "Tube";
+    text.append(studio ? "S" : "Me", tube);
 
     badge.append(play);
     wordmark.append(badge, text);
@@ -109,8 +110,11 @@
     }
 
     link.setAttribute("data-metube-active", "true");
-    link.setAttribute("aria-label", "MeTube Home");
-    link.setAttribute("title", "MeTube");
+    const dashboard = studio && link.querySelector("img")?.alt;
+    link.setAttribute("aria-label", studio
+      ? (dashboard || "MeTube Studio dashboard").replace(/YouTube/i, "MeTube")
+      : "MeTube Home");
+    link.setAttribute("title", studio ? "MeTube Studio" : "MeTube");
   }
 
   function updateInterface() {
@@ -119,7 +123,8 @@
       document.querySelectorAll(selector).forEach((link) => links.add(link));
     }
     links.forEach(updateLogo);
-    MeTubeNavigation.sync(enabled);
+    if (studio) studio.sync(enabled, links);
+    else MeTubeNavigation.sync(enabled);
   }
 
   function scheduleUpdate() {
@@ -135,7 +140,8 @@
     const root = document.documentElement;
     if (!root) return;
 
-    new MutationObserver(scheduleUpdate).observe(root, {
+    if (studio) studio.observe(scheduleUpdate);
+    else new MutationObserver(scheduleUpdate).observe(root, {
       childList: true,
       subtree: true
     });
