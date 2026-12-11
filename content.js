@@ -53,7 +53,7 @@
       originalIcons.clear();
       favicon.remove();
     }
-    applyToAllLogos();
+    updateInterface();
   }
 
   function buildWordmark() {
@@ -113,12 +113,13 @@
     link.setAttribute("title", "MeTube");
   }
 
-  function applyToAllLogos() {
+  function updateInterface() {
     const links = new Set();
     for (const selector of LOGO_SELECTORS) {
       document.querySelectorAll(selector).forEach((link) => links.add(link));
     }
     links.forEach(updateLogo);
+    MeTubeNavigation.sync(enabled);
   }
 
   function scheduleUpdate() {
@@ -126,7 +127,7 @@
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      applyToAllLogos();
+      updateInterface();
     });
   }
 
