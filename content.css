@@ -103,6 +103,7 @@ html[data-metube-theme] :is(
   yt-page-navigation-progress #progress, #progress.yt-page-navigation-progress,
   .ytProgressBarLineProgressBarPlayed, .ytProgressBarLineProgressBarPlayhead,
   .ytProgressBarLineProgressBarPlayedProgress, .ytProgressBarLineProgressBarScrubber,
+  .ytProgressBarPlayheadProgressBarPlayheadDot, .ytProgressBarPlayheadProgressBarPlayheadDotLarge,
   .ytReelPlayerProgressBarProgress, .progress-bar-played, .player-progress-bar-played,
   .player-progress-bar-playhead, .ytp-cairo-progress-bar-played
 ) {
