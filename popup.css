@@ -113,3 +113,7 @@ p { margin: 0; }
     --metube-label: var(--metube-label-dark, #27d980);
   }
 }
+details { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+summary { color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+summary:hover { color: var(--metube-label); }
+details p { margin-top: 8px; }

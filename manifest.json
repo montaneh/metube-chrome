@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "MeTube Logo",
-  "version": "1.5.0",
-  "description": "自定义 YouTube 与 YouTube Studio 的标志、中英文界面和标签页图标，统一进度条与品牌配色。",
+  "version": "1.5.1",
+  "default_locale": "en",
+  "description": "__MSG_extensionDescription__",
   "permissions": ["storage"],
   "background": { "service_worker": "toolbar.js" },
   "action": {
-    "default_title": "MeTube Logo",
+    "default_title": "__MSG_panelTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

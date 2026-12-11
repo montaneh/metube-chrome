@@ -1,8 +1,8 @@
 // Shared by the settings panel, toolbar worker and YouTube content script.
 const MeTubeTheme = (() => {
   const presets = [
-    ["翡翠", "#27d980"], ["湖蓝", "#18bce5"], ["海蓝", "#477aff"],
-    ["紫罗兰", "#a57aff"], ["莓粉", "#fc639c"], ["橘橙", "#ff9238"]
+    ["swatchEmerald", "#27d980"], ["swatchLake", "#18bce5"], ["swatchOcean", "#477aff"],
+    ["swatchViolet", "#a57aff"], ["swatchBerry", "#fc639c"], ["swatchOrange", "#ff9238"]
   ];
   const defaults = {
     metubeEnabled: true,

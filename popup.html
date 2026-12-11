@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MeTube 主题</title>
+  <title data-i18n="panelTitle">MeTube</title>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="popup.css">
 </head>
@@ -12,28 +12,33 @@
     <header>
       <div class="brand"><span class="badge" aria-hidden="true"></span><span class="metube-text">Me<span class="metube-tube">Tube</span></span></div>
       <label class="control">
-        <span id="status">已启用</span>
-        <input type="checkbox" role="switch" id="enabled" aria-label="启用 MeTube 主题" checked>
+        <span id="status" data-i18n="enabled"></span>
+        <input type="checkbox" role="switch" id="enabled" data-i18n-label="enableTheme" checked>
       </label>
     </header>
     <section>
-      <div class="title"><strong>主题色</strong><span id="selection" aria-live="polite"></span></div>
-      <div id="swatches" role="group" aria-label="预设主题色"></div>
+      <div class="title"><strong data-i18n="themeColor"></strong><span id="selection" aria-live="polite"></span></div>
+      <div id="swatches" role="group" data-i18n-label="presets"></div>
       <div class="custom">
-        <label for="picker">自定义颜色</label>
-        <input id="hex" maxlength="7" spellcheck="false" aria-label="十六进制颜色" placeholder="#27D980">
-        <input id="picker" type="color" aria-label="选择自定义颜色">
+        <label for="picker" data-i18n="customColor"></label>
+        <input id="hex" maxlength="7" spellcheck="false" data-i18n-label="hexColor" placeholder="#27D980">
+        <input id="picker" type="color" data-i18n-label="pickColor">
       </div>
     </section>
     <div id="preview" aria-hidden="true"><i></i></div>
-    <p id="feedback" role="status">Me 跟随主题色，Tube 随深浅模式切换黑白。</p>
+    <p id="feedback" role="status" data-i18n="colorHint"></p>
     <section>
       <label class="control interaction">
-        <strong>按钮交互跟随主题色</strong>
+        <strong data-i18n="buttonColors"></strong>
         <input type="checkbox" role="switch" id="interactions" aria-describedby="interaction-hint">
       </label>
-      <p id="interaction-hint">仅在悬停、按下或键盘聚焦时高亮。</p>
+      <p id="interaction-hint" data-i18n="interactionHint"></p>
     </section>
+    <details>
+      <summary data-i18n="guideTitle"></summary>
+      <p lang="zh-Hans" data-i18n="guideZh"></p>
+      <p lang="en" data-i18n="guideEn"></p>
+    </details>
   </main>
   <script src="palette.js"></script>
   <script src="popup.js"></script>

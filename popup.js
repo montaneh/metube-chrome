@@ -1,3 +1,17 @@
+const message = key => chrome.i18n.getMessage(key);
+const language = chrome.i18n.getUILanguage();
+document.documentElement.lang = language.startsWith("zh") ? language : "en";
+for (const el of document.querySelectorAll("[data-i18n]")) {
+  el.textContent = message(el.dataset.i18n);
+}
+for (const el of document.querySelectorAll("[data-i18n-label]")) {
+  el.setAttribute("aria-label", message(el.dataset.i18nLabel));
+}
+const guide = document.querySelector("details");
+const chinese = guide.querySelector('[data-i18n="guideZh"]');
+if (/^zh-(TW|HK|Hant)/i.test(language)) chinese.lang = "zh-Hant";
+if (!language.startsWith("zh")) guide.append(chinese);
+
 const toggle = document.querySelector("#enabled");
 const interactions = document.querySelector("#interactions");
 const picker = document.querySelector("#picker");
@@ -14,7 +28,7 @@ function renderColor(value) {
   picker.value = color;
   hex.value = color.toUpperCase();
   const choice = MeTubeTheme.presets.find(([, code]) => code === color);
-  document.querySelector("#selection").textContent = choice?.[0] ?? "自定义";
+  document.querySelector("#selection").textContent = choice ? message(choice[0]) : message("custom");
   for (const button of swatches.children) {
     button.setAttribute("aria-pressed", String(button.value === color));
   }
@@ -23,7 +37,7 @@ function renderColor(value) {
 function renderToggle(enabled) {
   toggle.checked = enabled;
   interactions.disabled = !enabled;
-  document.querySelector("#status").textContent = enabled ? "已启用" : "已关闭";
+  document.querySelector("#status").textContent = message(enabled ? "enabled" : "disabled");
 }
 
 async function save(change) {
@@ -32,7 +46,7 @@ async function save(change) {
     await storage?.set(change);
     if (change.metubeColor) savedColor = change.metubeColor;
   } catch {
-    feedback.textContent = "保存失败，请重新打开面板。";
+    feedback.textContent = message("saveError");
     renderColor(savedColor);
     if ("metubeEnabled" in change) renderToggle(!change.metubeEnabled);
     if ("metubeButtonInteractions" in change) interactions.checked = !change.metubeButtonInteractions;
@@ -44,7 +58,8 @@ function selectColor(color) {
   save({ metubeColor: picker.value });
 }
 
-for (const [name, color] of MeTubeTheme.presets) {
+for (const [key, color] of MeTubeTheme.presets) {
+  const name = message(key);
   const button = document.createElement("button");
   button.type = "button";
   button.title = name;
@@ -71,7 +86,7 @@ function commitHex() {
   if (/^[0-9a-f]{6}$/i.test(value)) selectColor("#" + value);
   else {
     renderColor(savedColor);
-    feedback.textContent = "请输入六位颜色值，例如 #27D980。";
+    feedback.textContent = message("hexError");
   }
 }
 hex.addEventListener("keydown", event => {
