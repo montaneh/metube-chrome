@@ -2,11 +2,13 @@
   --metube-accent: #27d980;
   --metube-badge: linear-gradient(135deg, #64efac, #1b925c);
   --metube-ink: #000;
+  --metube-tube: #000;
   --metube-label: var(--metube-label-light, #08763c);
   --metube-font: "Avenir Next", Verdana, "DejaVu Sans", system-ui, sans-serif;
 }
 
-[dark] {
+[dark], html[dark-theme], html[theme="dark"], ytmusic-app {
+  --metube-tube: #fff;
   --metube-label: var(--metube-label-dark, #27d980);
 }
 
@@ -17,6 +19,15 @@
   letter-spacing: 0;
   line-height: 1;
   color: var(--metube-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+
+.metube-text > .metube-tube {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--metube-tube) !important;
   -webkit-text-fill-color: currentColor !important;
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;

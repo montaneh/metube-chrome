@@ -69,7 +69,10 @@
 
     const text = document.createElement("span");
     text.className = "metube-text";
-    text.textContent = "MeTube";
+    const tube = document.createElement("span");
+    tube.className = "metube-tube";
+    tube.textContent = "Tube";
+    text.append("Me", tube);
 
     badge.append(play);
     wordmark.append(badge, text);

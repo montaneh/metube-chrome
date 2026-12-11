@@ -106,6 +106,7 @@ p { margin: 0; }
 @media (prefers-color-scheme: dark) {
   :root {
     --surface: #171a19;
+    --metube-tube: #fff;
     --ink: #f0f3f1;
     --muted: #a7b0aa;
     --line: #363b38;
