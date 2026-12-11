@@ -1,0 +1,38 @@
+# MeTube for Chrome
+
+一个轻量的 Chrome Manifest V3 扩展，把 YouTube 页头换成 MeTube，并为标签页图标、视频进度条、缩略图观看进度、Shorts 图标、通知角标和主要按钮统一配色。
+
+默认主题为翡翠绿。点击工具栏中的 MeTube 图标，可以切换六种预设、用取色器选色或输入六位十六进制颜色值。关闭主题即可恢复原有样式。
+
+## 安装与更新
+
+1. 到 [最新版本](https://github.com/montaneh/metube-chrome/releases/latest) 下载 ZIP，解压到一个固定位置。
+2. 打开 Chrome 的 `chrome://extensions/`，开启“开发者模式”。
+3. 点击“加载已解压的扩展程序”，选择直接包含 `manifest.json` 的文件夹。
+4. 刷新已经打开的 YouTube 标签页。
+
+更新时，把新版文件覆盖到同一目录，在扩展管理页点击 MeTube 的“重新加载”，再刷新 YouTube。Chrome 加载本地扩展后不会自动拉取 GitHub 发布的更新。
+
+### 用 Git 跟踪更新
+
+首次使用时克隆仓库，直接在 Chrome 中加载克隆出的 `metube-chrome` 目录。源码无需安装依赖或编译。
+
+```sh
+git clone https://github.com/montaneh/metube-chrome.git
+```
+
+以后在该目录执行以下命令，再到 Chrome 重新加载扩展并刷新 YouTube。
+
+```sh
+git pull --ff-only
+```
+
+## 权限与隐私
+
+扩展使用 `storage` 在本机保存开关和配色。内容脚本只匹配 `www.youtube.com`、`m.youtube.com` 和 `music.youtube.com`。主要样式适配桌面版 YouTube，其他界面的覆盖范围可能有所不同。扩展不收集浏览数据，也不主动发送网络请求。
+
+## 反馈与许可
+
+YouTube 改版后，如果某个控件没有跟随主题，请在 [Issues](https://github.com/montaneh/metube-chrome/issues) 说明页面类型、浏览器版本和复现步骤。提交截图前请遮挡个人信息。
+
+MeTube 是独立项目，与 YouTube 或 Google 没有关联。源码采用 [MIT 许可证](LICENSE)。

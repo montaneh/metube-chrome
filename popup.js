@@ -1,0 +1,86 @@
+const toggle = document.querySelector("#enabled");
+const picker = document.querySelector("#picker");
+const hex = document.querySelector("#hex");
+const swatches = document.querySelector("#swatches");
+const feedback = document.querySelector("#feedback");
+const hint = feedback.textContent;
+const storage = globalThis.chrome?.storage?.local;
+let savedColor = MeTubeTheme.defaults.metubeColor;
+
+function renderColor(value) {
+  const color = MeTubeTheme.normalize(value);
+  MeTubeTheme.apply(color);
+  picker.value = color;
+  hex.value = color.toUpperCase();
+  const choice = MeTubeTheme.presets.find(([, code]) => code === color);
+  document.querySelector("#selection").textContent = choice?.[0] ?? "自定义";
+  for (const button of swatches.children) {
+    button.setAttribute("aria-pressed", String(button.value === color));
+  }
+}
+
+function renderToggle(enabled) {
+  toggle.checked = enabled;
+  document.querySelector("#status").textContent = enabled ? "已启用" : "已关闭";
+}
+
+async function save(change) {
+  feedback.textContent = hint;
+  try {
+    await storage?.set(change);
+    if (change.metubeColor) savedColor = change.metubeColor;
+  } catch {
+    feedback.textContent = "保存失败，请重新打开面板。";
+    renderColor(savedColor);
+    if ("metubeEnabled" in change) renderToggle(!change.metubeEnabled);
+  }
+}
+
+function selectColor(color) {
+  renderColor(color);
+  save({ metubeColor: picker.value });
+}
+
+for (const [name, color] of MeTubeTheme.presets) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.title = name;
+  button.setAttribute("aria-label", name);
+  button.style.setProperty("--swatch", color);
+  button.value = color;
+  button.addEventListener("click", () => selectColor(color));
+  swatches.append(button);
+}
+
+toggle.addEventListener("change", () => {
+  renderToggle(toggle.checked);
+  save({ metubeEnabled: toggle.checked });
+});
+picker.addEventListener("input", () => renderColor(picker.value));
+picker.addEventListener("change", () => selectColor(picker.value));
+function commitHex() {
+  const value = hex.value.trim().replace(/^#/, "");
+  if (/^[0-9a-f]{6}$/i.test(value)) selectColor("#" + value);
+  else {
+    renderColor(savedColor);
+    feedback.textContent = "请输入六位颜色值，例如 #27D980。";
+  }
+}
+hex.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    commitHex();
+  }
+  if (event.key === "Escape") renderColor(savedColor);
+});
+hex.addEventListener("blur", () => {
+  if (hex.value.toLowerCase() !== picker.value) commitHex();
+});
+
+async function init() {
+  const prefs = storage ? await storage.get(MeTubeTheme.defaults) : MeTubeTheme.defaults;
+  savedColor = MeTubeTheme.normalize(prefs.metubeColor);
+  renderToggle(prefs.metubeEnabled !== false);
+  renderColor(savedColor);
+}
+init();

@@ -1,0 +1,182 @@
+a[data-metube-active="true"] {
+  min-width: max-content !important;
+  text-decoration: none !important;
+}
+
+a[data-metube-active="true"] > :not(.metube-wordmark),
+ytd-topbar-logo-renderer a[data-metube-active="true"] ~ #country-code {
+  display: none !important;
+}
+
+.metube-wordmark {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  color: var(--metube-wordmark);
+  font-family: var(--metube-font);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.55px;
+  direction: ltr;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+a[data-metube-active="true"] > .metube-wordmark {
+  display: inline-flex !important;
+}
+
+.metube-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 19px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--metube-badge);
+  box-shadow: 0 1px 9px color-mix(in srgb, var(--metube-accent) 15%, transparent);
+}
+
+.metube-play {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--metube-ink);
+}
+
+/* Scope the accent to YouTube's visible actions and leave their native states intact. */
+html[data-metube-theme] :is(
+  ytd-masthead .ytSearchboxComponentSearchButton,
+  ytd-masthead #search-icon-legacy,
+  ytd-masthead #voice-search-button button,
+  ytd-masthead #buttons > ytd-button-renderer :is(button, a),
+  ytd-subscribe-button-renderer :is(#subscribe-button-shape button, tp-yt-paper-button, #notification-preference-button button),
+  ytd-watch-metadata #actions :is(#top-level-buttons-computed, #flexible-item-buttons) :is(button, a[role="button"]),
+  ytd-feed-filter-chip-bar-renderer :is(.ytChipShapeChip, yt-chip-cloud-chip-renderer:not(:has(chip-shape)))
+):not(:disabled, [disabled], [aria-disabled="true"]) {
+  background-color: var(--metube-button-bg, var(--metube-tonal)) !important;
+  color: var(--metube-button-ink, var(--metube-wordmark)) !important;
+
+  &:hover {
+    background-color: var(--metube-button-hover, var(--metube-tonal-hover)) !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--metube-wordmark);
+    outline-offset: 2px;
+  }
+}
+
+html[data-metube-theme] :is(
+  ytd-subscribe-button-renderer:not([subscribed]) :is(#subscribe-button-shape button, tp-yt-paper-button),
+  ytd-feed-filter-chip-bar-renderer .ytChipShapeChip.ytChipShapeActive,
+  ytd-feed-filter-chip-bar-renderer yt-chip-cloud-chip-renderer[selected]:not(:has(chip-shape)),
+  ytd-watch-metadata #actions :is(like-button-view-model, dislike-button-view-model) button[aria-pressed="true"]
+) {
+  --metube-button-bg: var(--metube-accent);
+  --metube-button-hover: var(--metube-accent-hover);
+  --metube-button-ink: var(--metube-ink);
+}
+
+html[data-metube-theme] ytd-masthead :is(#buttons, #guide) a[href*="accounts.google.com/ServiceLogin"]:not([aria-disabled="true"]) {
+  color: var(--metube-wordmark) !important;
+  border-color: currentColor !important;
+}
+
+html[data-metube-theme] ytd-masthead :is(.ytSearchboxComponentSearchButton, #search-icon-legacy) svg {
+  color: inherit;
+  fill: currentColor;
+}
+
+/* YouTube uses both CSS tokens and hard-coded reds in its own controls. */
+html[data-metube-theme],
+html[data-metube-theme] :is(ytd-app, ytm-app, ytmusic-app, .html5-video-player) {
+  --yt-spec-static-brand-red: var(--metube-accent) !important;
+  --yt-spec-red-indicator: var(--metube-accent) !important;
+  --yt-spec-overlay-background-brand: var(--metube-accent) !important;
+  --yt-spec-brand-red-contrast: var(--metube-accent) !important;
+  --yt-sys-color-baseline--static-brand-red: var(--metube-accent) !important;
+  --yt-sys-color-baseline--red-indicator: var(--metube-accent) !important;
+  --yt-sys-color-baseline--brand-red-contrast: var(--metube-accent) !important;
+  --yt-sys-color-baseline--overlay-background-brand: var(--metube-accent) !important;
+  --yt-deprecated-brand-youtube-red: var(--metube-accent) !important;
+  --yt-deprecated-brand-medium-red: var(--metube-accent) !important;
+  --yt-deprecated-brand-light-red: var(--metube-accent) !important;
+  --yt-spec-static-brand-red-contrast: var(--metube-accent) !important;
+}
+
+/* Clear the red-to-pink gradient separately from the buffered and unplayed track. */
+html[data-metube-theme] :is(
+  .ytp-play-progress, .ytp-scrubber-button, .ytp-progress-linear-live-buffer,
+  .ytp-progress-bar .ytp-swatch-background-color, .ytp-chrome-bottom .ytp-swatch-background-color,
+  .ytp-cued-thumbnail-overlay .ytp-progress-bar-played, .ytp-play-progress-bg,
+  .ytp-inline-preview-scrim .ytp-play-progress,
+  .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment,
+  ytd-thumbnail-overlay-resume-playback-renderer #progress,
+  ytm-thumbnail-overlay-resume-playback-renderer .thumbnail-overlay-resume-playback-progress,
+  ytd-thumbnail-overlay-playback-status-renderer #progress,
+  yt-page-navigation-progress #progress, #progress.yt-page-navigation-progress,
+  .ytProgressBarLineProgressBarPlayed, .ytProgressBarLineProgressBarPlayhead,
+  .ytProgressBarLineProgressBarPlayedProgress, .ytProgressBarLineProgressBarScrubber,
+  .ytReelPlayerProgressBarProgress, .progress-bar-played, .player-progress-bar-played,
+  .player-progress-bar-playhead, .ytp-cairo-progress-bar-played
+) {
+  background-color: var(--metube-accent) !important;
+  background-image: none !important;
+}
+
+html[data-metube-theme] ytmusic-player-bar #progress-bar {
+  --paper-slider-active-color: var(--metube-accent) !important;
+  --paper-slider-knob-color: var(--metube-accent) !important;
+  --paper-progress-active-color: var(--metube-accent) !important;
+}
+
+html[data-metube-theme] :is(
+  .ytSpecIconBadgeShapeBadge, .yt-spec-icon-badge-shape__badge,
+  ytd-notification-topbar-button-renderer #notification-count,
+  .ytBadgeShapeLive, .ytBadgeShapeThumbnailLive, .badge-style-type-live-now,
+  ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"]
+) {
+  background: var(--metube-accent) !important;
+  color: var(--metube-ink) !important;
+}
+
+html[data-metube-theme] .ytp-subtitles-button[aria-pressed="true"]::after,
+html[data-metube-theme] .ytp-live-badge:not([disabled])::before,
+html[data-metube-theme] .ytp-menuitem[aria-checked="true"] .ytp-menuitem-toggle-checkbox::after,
+html[data-metube-theme] ytd-guide-entry-renderer[has-new-content] #newness-dot {
+  background: var(--metube-accent) !important;
+}
+
+html[data-metube-theme] .ytp-settings-button.ytp-hd-quality-badge::after {
+  background: var(--metube-accent) !important;
+  color: var(--metube-ink) !important;
+}
+
+html[data-metube-theme] :is(.ytp-swatch-color, .ytp-live-badge-is-live, .ytp-chapter-title-prefix) {
+  color: var(--metube-accent) !important;
+}
+
+/* Brand-colored SVG parts in Shorts, subscriptions, the player and live icons. */
+html[data-metube-theme] svg :is(
+  [fill="#f03" i], [fill="#ff0033" i], [fill="#f00" i], [fill="#ff0000" i],
+  [fill="#c00" i], [fill="#cc0000" i], [fill="#e1002d" i], [fill="#c30027" i],
+  [fill="#ff2791" i], [fill="#ff4e45" i], [fill="red" i]
+),
+html[data-metube-theme] .ytp-large-play-button .ytp-large-play-button-bg {
+  fill: var(--metube-accent) !important;
+}
+
+html[data-metube-theme] svg :is([stroke="#f03" i], [stroke="#ff0033" i], [stroke="#f00" i], [stroke="#ff0000" i]) {
+  stroke: var(--metube-accent) !important;
+}
+
+html[data-metube-theme] svg :is([stop-color="#ff0033" i], [stop-color="#ff2791" i], [stop-color="#f03" i]) {
+  stop-color: var(--metube-accent) !important;
+}

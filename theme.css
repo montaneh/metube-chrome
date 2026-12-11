@@ -1,0 +1,15 @@
+:root {
+  --metube-accent: #27d980;
+  --metube-badge: linear-gradient(135deg, #64efac, #1b925c);
+  --metube-ink: #000;
+  --metube-wordmark: var(--metube-word-light, #08763c);
+  --metube-tonal: var(--metube-tone-light, #e4f7eb);
+  --metube-tonal-hover: var(--metube-hover-light, #ccefd9);
+  --metube-font: "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+[dark] {
+  --metube-wordmark: var(--metube-word-dark, #27d980);
+  --metube-tonal: var(--metube-tone-dark, #18382a);
+  --metube-tonal-hover: var(--metube-hover-dark, #21513a);
+}

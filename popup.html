@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeTube 主题</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="badge" aria-hidden="true"></span>MeTube</div>
+      <label class="control">
+        <span id="status">已启用</span>
+        <input type="checkbox" role="switch" id="enabled" aria-label="启用 MeTube 主题" checked>
+      </label>
+    </header>
+    <section>
+      <div class="title"><strong>主题色</strong><span id="selection" aria-live="polite"></span></div>
+      <div id="swatches" role="group" aria-label="预设主题色"></div>
+      <div class="custom">
+        <label for="picker">自定义颜色</label>
+        <input id="hex" maxlength="7" spellcheck="false" aria-label="十六进制颜色" placeholder="#27D980">
+        <input id="picker" type="color" aria-label="选择自定义颜色">
+      </div>
+    </section>
+    <div id="preview" aria-hidden="true"><i></i></div>
+    <p id="feedback" role="status">标签页图标、按钮和进度条同步换色</p>
+  </main>
+  <script src="palette.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
