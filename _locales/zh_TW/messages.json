@@ -1,5 +1,5 @@
 {
-  "extensionDescription": {"message": "自訂 YouTube 和 Studio 的標誌、主題色、進度列與選單文字。 Customize YouTube and Studio logos, colors, progress bars and menu labels."},
+  "extensionDescription": {"message": "自訂 YouTube 和 Studio 的主題。原始創意來自高嘉丰 Jiafeng。 Themes for YouTube and Studio. Original idea by Jiafeng (高嘉丰)."},
   "panelTitle": {"message": "MeTube 設定"},
   "enabled": {"message": "已啟用"},
   "disabled": {"message": "已關閉"},
@@ -22,6 +22,6 @@
   "swatchBerry": {"message": "莓粉"},
   "swatchOrange": {"message": "橘橙"},
   "guideTitle": {"message": "使用說明 · Guide"},
-  "guideZh": {"message": "選擇顏色，YouTube 和 Studio 會同步換色。關閉主題可還原原貌，配色仍保存在本機。"},
-  "guideEn": {"message": "Pick a color for YouTube and Studio. Turn off the theme to restore the original look. Your color stays saved on this device."}
+  "guideZh": {"message": "選擇顏色，YouTube 和 Studio 會同步換色。關閉主題可還原原貌，配色仍保存在本機。原始創意來自高嘉丰 Jiafeng。"},
+  "guideEn": {"message": "Pick a color for YouTube and Studio. Turn off the theme to restore the original look. Your color stays saved on this device. Original idea by Jiafeng (高嘉丰)."}
 }
