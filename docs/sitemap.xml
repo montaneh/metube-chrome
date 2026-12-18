@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://montaneh.github.io/metube-chrome/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://montaneh.github.io/metube-chrome/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://montaneh.github.io/metube-chrome/en/"/>
+  </url>
+  <url>
+    <loc>https://montaneh.github.io/metube-chrome/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://montaneh.github.io/metube-chrome/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://montaneh.github.io/metube-chrome/en/"/>
+  </url>
+</urlset>

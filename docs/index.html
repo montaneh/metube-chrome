@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeTube for Chrome｜黄梦婷开发的 YouTube 主题扩展</title>
+  <meta name="description" content="MeTube 是由黄梦婷（Montane Huang，也使用 Montane 和 Montane Hwang）开发的开源 Chrome 扩展，可自定义 YouTube 和 YouTube Studio 的标志、进度条与主题色。原始创意来自高嘉丰 Jiafeng。">
+  <link rel="canonical" href="https://montaneh.github.io/metube-chrome/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://montaneh.github.io/metube-chrome/">
+  <link rel="alternate" hreflang="en" href="https://montaneh.github.io/metube-chrome/en/">
+  <link rel="alternate" hreflang="x-default" href="https://montaneh.github.io/metube-chrome/">
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MeTube for Chrome｜黄梦婷开发的 YouTube 主题扩展">
+  <meta property="og:description" content="MeTube 是由黄梦婷（Montane Huang，也使用 Montane 和 Montane Hwang）开发的开源 Chrome 扩展，可自定义 YouTube 和 YouTube Studio 的标志、进度条与主题色。原始创意来自高嘉丰 Jiafeng。">
+  <meta property="og:url" content="https://montaneh.github.io/metube-chrome/">
+  <meta property="og:site_name" content="MeTube for Chrome">
+  <meta property="og:image" content="https://montaneh.github.io/metube-chrome/icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://montaneh.github.io/metube-chrome/#metube",
+      "name": "MeTube for Chrome",
+      "alternateName": [
+        "MeTube",
+        "MeTube Logo"
+      ],
+      "url": "https://montaneh.github.io/metube-chrome/",
+      "sameAs": "https://github.com/montaneh/metube-chrome",
+      "description": "MeTube 是由黄梦婷（Montane Huang，也使用 Montane 和 Montane Hwang）开发的开源 Chrome 扩展，可自定义 YouTube 和 YouTube Studio 的标志、进度条与主题色。原始创意来自高嘉丰 Jiafeng。",
+      "applicationCategory": "BrowserApplication",
+      "browserRequirements": "Requires Google Chrome",
+      "downloadUrl": "https://github.com/montaneh/metube-chrome/releases/latest",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://montaneh.github.io/metube-chrome/#montane"
+      },
+      "contributor": {
+        "@type": "Person",
+        "name": "Jiafeng",
+        "alternateName": "高嘉丰",
+        "description": "Original idea for MeTube"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://montaneh.github.io/metube-chrome/#montane",
+      "name": "Montane Huang",
+      "alternateName": [
+        "黄梦婷",
+        "Montane",
+        "Montane Hwang"
+      ],
+      "url": "https://github.com/montaneh"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://montaneh.github.io/metube-chrome/#page",
+      "url": "https://montaneh.github.io/metube-chrome/",
+      "name": "MeTube for Chrome｜黄梦婷开发的 YouTube 主题扩展",
+      "inLanguage": "zh-Hans",
+      "mainEntity": {
+        "@id": "https://montaneh.github.io/metube-chrome/#metube"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="https://montaneh.github.io/metube-chrome/"><img src="./icon.png" width="32" height="32" alt="">MeTube for Chrome</a>
+      <nav aria-label="页面导航">
+        <a href="#install">安装 MeTube</a>
+        <a href="https://montaneh.github.io/metube-chrome/en/" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">MeTube for Chrome</h1>
+        <p class="lead">用你喜欢的颜色装点 YouTube 和 YouTube Studio。MeTube 是免费、开源的 Chrome 扩展，支持自定义主题色，并将「你的频道」显示为「我的频道」。</p>
+        <p>由 <a href="#credits">黄梦婷（Montane Huang）</a> 开发，原始创意来自高嘉丰 Jiafeng。</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/montaneh/metube-chrome/releases/latest">下载最新版</a>
+          <a href="https://github.com/montaneh/metube-chrome">GitHub 源码</a>
+        </div>
+      </div>
+      <figure class="preview">
+        <div class="preview-line"><img src="./icon.png" width="48" height="48" alt=""><span><em>Me</em>Tube</span></div>
+        <div class="preview-line"><img src="./icon.png" width="48" height="48" alt=""><span><em>S</em>tudio</span></div>
+        <div class="track" aria-hidden="true"><span></span></div>
+        <figcaption>翡翠绿主题示意</figcaption>
+      </figure>
+    </section>
+    <section class="section" aria-labelledby="features">
+      <h2 id="features">可以自定义哪些内容？</h2>
+      <div class="grid">
+        <article class="card"><h3>标志与标签页图标</h3><p>MeTube 的 Me 和 Studio 的 S 随主题换色。其余字母随页面深浅模式切换黑白。</p></article>
+        <article class="card"><h3>进度条与按钮</h3><p>视频进度条、拖动圆点和 YouTube 的红色品牌图标可以跟随配色。也可为按钮开启主题色交互效果。</p></article>
+        <article class="card"><h3>第一人称菜单</h3><p>侧栏、头像菜单和部分 Studio 界面支持简体中文、繁体中文和英文。</p></article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="install">
+      <h2 id="install">安装 MeTube</h2>
+      <ol>
+        <li>打开 <a href="https://github.com/montaneh/metube-chrome/releases/latest">GitHub 最新版本</a>，下载 <strong>Source code (zip)</strong> 并解压。</li>
+        <li>在 Chrome 地址栏输入 <code>chrome://extensions/</code>，开启开发者模式。</li>
+        <li>点击<strong>加载已解压的扩展程序</strong>，选择包含 <code>manifest.json</code> 的文件夹。</li>
+        <li>刷新 YouTube 或 Studio，点击工具栏中的 MeTube 图标选择配色。</li>
+      </ol>
+      <a href="https://github.com/montaneh/metube-chrome#中文">完整安装、更新与隐私说明</a>
+    </section>
+    <section class="section" aria-labelledby="credits">
+      <h2 id="credits">项目署名</h2>
+      <dl class="credits">
+        <div><dt>开发与维护</dt><dd><a href="https://github.com/montaneh">黄梦婷（Montane Huang）</a>，也使用 Montane 和 Montane Hwang。</dd></div>
+        <div><dt>原始创意</dt><dd>高嘉丰 Jiafeng</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <div class="shell bar">
+      <span>MeTube 为独立开源项目。源码采用 MIT 许可证。</span>
+      <a href="https://github.com/montaneh/metube-chrome/blob/main/LICENSE">MIT License</a>
+    </div>
+  </footer>
+</body>
+</html>
