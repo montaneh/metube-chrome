@@ -10,7 +10,7 @@ Choose a color for YouTube and YouTube Studio. Turn “Your channel” into “M
 
 MeTube 是一款开源的 Chrome 扩展。它在本机调整 YouTube 和 Studio 的外观与部分界面文字。点击工具栏中的 MeTube 图标即可选色，关闭主题即可恢复原样。
 
-**开发与维护**　黄梦婷（Montane Huang），也使用 Montane 和 Montane Hwang。
+**开发与维护**　黄梦婷
 
 **原始创意来自高嘉丰 Jiafeng。**
 
@@ -66,7 +66,7 @@ MeTube 是独立项目，与 YouTube 或 Google 没有关联。源码采用 [MIT
 
 MeTube is an open-source Chrome extension that changes the look of YouTube and Studio and personalizes selected interface labels on your device. Click the toolbar icon to pick a color. Turn the theme off to restore the original appearance.
 
-**Developer and maintainer**　Montane Huang (黄梦婷), also known as Montane and Montane Hwang.
+**Developer and maintainer**　Montane Huang
 
 **Original idea by Jiafeng (高嘉丰).**
 
